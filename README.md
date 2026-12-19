@@ -10,7 +10,7 @@ A responsive, browser-based study planner built for **IAIB 2026** that puts an a
 - **Google Fonts** (`DM Sans`, `Sora`)
 - **Web Audio API** (synthesized UI & alarm audio)
 - **Vitest** + **Testing Library (`@testing-library/react`, `@testing-library/jest-dom`, `jsdom`)**
-- **AI Tooling Used**: Google Antigravity AI coding assistant
+- **VS Code**: **VS Code for development of the web app.**
 
 ## Local Commands
 
