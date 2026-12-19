@@ -1,0 +1,332 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    font-family: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  .font-brand {
+    font-family: "Sora", "DM Sans", system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  .font-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom internal scrollbar (pitch black / neutral) */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(115, 115, 115, 0.35);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(163, 163, 163, 0.75);
+}
+
+/* Monochrome white/black cursor spotlight aura (isolated to one element) */
+.cursor-spotlight {
+  --cursor-x: 50vw;
+  --cursor-y: 35vh;
+  background: radial-gradient(
+    460px circle at var(--cursor-x) var(--cursor-y),
+    rgba(0, 0, 0, 0.06),
+    rgba(0, 0, 0, 0.02) 40%,
+    transparent 70%
+  );
+}
+
+.dark .cursor-spotlight {
+  background: radial-gradient(
+    500px circle at var(--cursor-x) var(--cursor-y),
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.025) 42%,
+    transparent 72%
+  );
+}
+
+/* 3D perspective & crisp monochrome white/black card hover */
+.card-3d {
+  transform-style: preserve-3d;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    box-shadow 220ms ease;
+}
+
+.card-3d:hover {
+  box-shadow:
+    0 14px 30px -14px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(0, 0, 0, 0.28);
+}
+
+.dark .card-3d:hover {
+  box-shadow:
+    0 18px 36px -14px rgba(0, 0, 0, 0.95),
+    0 0 22px -8px rgba(255, 255, 255, 0.16),
+    0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+/* Scroll reveal 3D entrance */
+.scroll-reveal {
+  opacity: 0;
+  transform: perspective(1000px) translateY(22px) rotateX(6deg) scale(0.985);
+  transition:
+    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: perspective(1000px) translateY(0) rotateX(0deg) scale(1);
+}
+
+/* Real Fire Streak animations */
+@keyframes flame-flicker {
+  0%, 100% {
+    transform: scale(1) skewX(0deg) translateY(0);
+  }
+  20% {
+    transform: scale(1.08, 0.95) skewX(-4deg) translateY(0.5px);
+  }
+  45% {
+    transform: scale(0.95, 1.11) skewX(4deg) translateY(-1.5px);
+  }
+  70% {
+    transform: scale(1.06, 1.03) skewX(-2deg) translateY(-0.5px);
+  }
+}
+
+@keyframes flame-inner {
+  0%, 100% {
+    transform: scale(1) translateY(0);
+    opacity: 0.92;
+  }
+  35% {
+    transform: scale(0.9, 1.14) translateY(-1.2px);
+    opacity: 1;
+  }
+  75% {
+    transform: scale(1.1, 0.92) translateY(0.5px);
+    opacity: 0.84;
+  }
+}
+
+@keyframes flame-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 5px rgba(239, 68, 68, 0.7)) drop-shadow(0 0 12px rgba(249, 115, 22, 0.5));
+  }
+  50% {
+    filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.98)) drop-shadow(0 0 22px rgba(251, 146, 60, 0.8));
+  }
+}
+
+.animate-flame-outer {
+  transform-origin: 50% 85%;
+  animation:
+    flame-flicker 1.05s ease-in-out infinite,
+    flame-glow 1.4s ease-in-out infinite;
+}
+
+.animate-flame-inner {
+  transform-origin: 50% 85%;
+  animation: flame-inner 0.8s ease-in-out infinite;
+}
+
+/* Water Glass animations */
+@keyframes wave-drift-1 {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes wave-drift-2 {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes bubble-rise {
+  0% {
+    transform: translateY(0) scale(0.7);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.78;
+  }
+  100% {
+    transform: translateY(-34px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.animate-wave-1 {
+  animation: wave-drift-1 3.2s linear infinite;
+}
+
+.animate-wave-2 {
+  animation: wave-drift-2 5s linear infinite;
+}
+
+.animate-bubble-1 {
+  animation: bubble-rise 2.4s ease-in infinite;
+}
+
+.animate-bubble-2 {
+  animation: bubble-rise 3.1s ease-in 0.9s infinite;
+}
+
+.animate-bubble-3 {
+  animation: bubble-rise 2.7s ease-in 1.7s infinite;
+}
+
+/* Splash & Notification animations */
+@keyframes splash-logo-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) translateY(14px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.06) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes splash-text-in {
+  0% {
+    opacity: 0;
+    letter-spacing: 0.25em;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    letter-spacing: -0.02em;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splash-glass-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.85) translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes toast-upward {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-splash-logo {
+  animation: splash-logo-in 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-splash-text {
+  animation: splash-text-in 750ms cubic-bezier(0.22, 1, 0.36, 1) 250ms both;
+}
+
+.animate-splash-glass {
+  animation: splash-glass-in 650ms cubic-bezier(0.22, 1, 0.36, 1) 350ms both;
+}
+
+.animate-toast-upward {
+  animation: toast-upward 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-pop-in {
+  animation: pop-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.btn-interactive {
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 180ms ease;
+}
+
+.btn-interactive:hover {
+  transform: translateY(-1px);
+}
+
+.btn-interactive:active {
+  transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-flame-outer,
+  .animate-flame-inner,
+  .animate-wave-1,
+  .animate-wave-2,
+  .animate-bubble-1,
+  .animate-bubble-2,
+  .animate-bubble-3,
+  .animate-pop-in,
+  .animate-toast-upward,
+  .animate-splash-logo,
+  .animate-splash-text,
+  .animate-splash-glass {
+    animation: none;
+  }
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .card-3d,
+  .btn-interactive {
+    transition: none;
+  }
+}
