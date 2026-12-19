@@ -11,6 +11,7 @@ A responsive, browser-based study planner built for **IAIB 2026** that puts an a
 - **Web Audio API** (synthesized UI & alarm audio)
 - **Vitest** + **Testing Library (`@testing-library/react`, `@testing-library/jest-dom`, `jsdom`)**
 - **VS Code**: **VS Code for development of the web app.**
+- **Google Antigravity**: **Google Antigravity tools for ease and smooth workflow.**
 
 ## Local Commands
 
