@@ -2,6 +2,9 @@
 
 A responsive, browser-based study planner built for **IAIB 2026** that puts an auto-saving focus timer at the center, surfaces date-aware reminders at the top, visualizes weekly goal completion with animated water glasses, and stores all logs locally in browser storage with zero login or backend required.
 
+# Working Demo
+**[View Live Demo](https://studysprintproject.vercel.app/)**
+
 # Screenshots
 
 <img width="1918" height="1077" alt="Screenshot 2026-12-19 192049" src="https://github.com/user-attachments/assets/7e2f9a02-d44c-43f8-97fd-071e31616a24" /><img width="1918" height="1078" alt="Screenshot 2026-12-19 192210" src="https://github.com/user-attachments/assets/f348e4fe-0676-47d3-968e-de48d0d26ea0" />
