@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, render, screen, within } from '@testing-librar
 import App from '../App';
 import { DEMO_STORAGE_KEY, REAL_STORAGE_KEY } from '../lib/storage';
 
-describe('FocusWise UI end-to-end flows', () => {
+describe('StudySprint UI end-to-end flows', () => {
   beforeEach(() => {
     cleanup();
     window.localStorage.clear();
@@ -29,10 +29,10 @@ describe('FocusWise UI end-to-end flows', () => {
     expect(screen.getByTestId('weekly-total-hours')).toHaveTextContent('3 hrs');
   });
 
-  it('renders FocusWise with reminders on top, default subjects (Social Science & Hindi), Confidence label, and scrollable history', () => {
+  it('renders StudySprint with reminders on top, default subjects (Social Science & Hindi), Confidence label, and scrollable history', () => {
     render(<App skipSplash />);
 
-    expect(screen.getByRole('heading', { name: 'FocusWise' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'StudySprint' })).toBeInTheDocument();
     expect(document.documentElement.classList.contains('dark')).toBe(true);
     expect(screen.getByText(/You haven't studied Science for 3 days\. Time to revise it!/i)).toBeInTheDocument();
     expect(screen.getByText(/You're 7 hours short of this week's target\./i)).toBeInTheDocument();

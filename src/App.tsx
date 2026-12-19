@@ -481,7 +481,7 @@ export function App({ skipSplash = false }: AppProps) {
     pushToast({
       tone: theme === 'dark' ? 'theme-dark' : 'theme-light',
       title: theme === 'dark' ? 'Pitch-Black Dark Mode On' : 'Light Mode On',
-      detail: 'Theme updated across FocusWise',
+      detail: 'Theme updated across StudySprint',
     });
   };
 
@@ -550,7 +550,7 @@ export function App({ skipSplash = false }: AppProps) {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `focuswise-${prefs.demoMode ? 'demo' : 'workspace'}-${todayStr}.json`;
+    link.download = `studysprint-${prefs.demoMode ? 'demo' : 'workspace'}-${todayStr}.json`;
     link.click();
     URL.revokeObjectURL(url);
     pushToast({
@@ -626,7 +626,7 @@ export function App({ skipSplash = false }: AppProps) {
               <Clock className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </div>
             <h1 className="font-brand whitespace-nowrap text-[15px] sm:text-lg font-extrabold tracking-tight text-neutral-900 dark:text-white">
-              FocusWise
+              StudySprint
             </h1>
             {prefs.demoMode && (
               <button

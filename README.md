@@ -1,4 +1,4 @@
-# FocusWise
+# StudySprint
 
 A responsive, browser-based study planner built for **IAIB 2026** that puts an auto-saving focus timer at the center, surfaces date-aware reminders at the top, visualizes weekly goal completion with animated water glasses, and stores all logs locally in browser storage with zero login or backend required.
 

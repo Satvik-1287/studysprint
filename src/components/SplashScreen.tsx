@@ -25,7 +25,7 @@ export function SplashScreen({ visible, fadingOut, goalPercent }: SplashScreenPr
   return (
     <div
       data-testid="splash-screen"
-      aria-label="Loading FocusWise"
+      aria-label="Loading StudySprint"
       className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-neutral-50 text-neutral-900 transition-opacity duration-400 dark:bg-black dark:text-white ${
         fadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
@@ -44,7 +44,7 @@ export function SplashScreen({ visible, fadingOut, goalPercent }: SplashScreenPr
 
         {/* Brand Name revealing */}
         <h1 className="animate-splash-text font-brand whitespace-nowrap text-3xl font-extrabold tracking-tight sm:text-4xl">
-          FocusWise
+          StudySprint
         </h1>
 
         {/* Water Glass filling smoothly */}

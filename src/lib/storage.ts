@@ -7,9 +7,9 @@ import type {
   StudyWorkspaceData,
 } from '../types/study';
 
-export const PREFS_STORAGE_KEY = 'focuswise_prefs_v1';
-export const DEMO_STORAGE_KEY = 'focuswise_demo_v1';
-export const REAL_STORAGE_KEY = 'focuswise_workspace_v1';
+export const PREFS_STORAGE_KEY = 'studysprint_prefs_v2';
+export const DEMO_STORAGE_KEY = 'studysprint_demo_v2';
+export const REAL_STORAGE_KEY = 'studysprint_workspace_v2';
 export const DEFAULT_WEEKLY_GOAL_HOURS = 10;
 
 export function generateId(): string {
